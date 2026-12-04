@@ -1,4 +1,4 @@
-using MusicHubMVC.Data;
+// using MusicHubMVC.Data;
 using MusicHubMVC.Models;
 using DotNetEnv;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -13,11 +13,11 @@ builder.Services.AddControllersWithViews();
 
 Env.Load();
 
-builder.Services.AddDbContext<AppDbContext>(options =>
-options.UseSqlServer(
-    builder.Configuration.GetConnectionString("ConexaoPadrao")
-  )
-);
+// builder.Services.AddDbContext<AppDbContext>(options =>
+// options.UseSqlServer(
+//     builder.Configuration.GetConnectionString("ConexaoPadrao")
+//   )
+// );
 
 //*Configura a autenticação utilizando cookies
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -34,7 +34,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 
 builder.Services.AddAuthorization();
 
-builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
+// builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

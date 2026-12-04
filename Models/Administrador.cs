@@ -5,11 +5,7 @@ namespace MusicHubMVC.Models;
 
 public partial class Administrador
 {
-    public int IdAdministrador { get; set; }
+    public int ID_Administrador { get; set; }
 
-    public string NIF { get; set; } = null!;
-
-    public int NivelAcesso { get; set; }
-
-    public virtual Usuario IdAdministradorNavigation { get; set; } = null!;
+    public virtual Usuário ID_AdministradorNavigation { get; set; } = null!;
 }
