@@ -6,6 +6,6 @@ namespace MusicHubMVC.Models;
 public partial class UsuárioOuvinte
 {
     public int ID_Usuario_Ouvinte { get; set; }
-
-    public virtual Usuário ID_Usuario_OuvinteNavigation { get; set; } = null!;
+     
+    public virtual Usuário ID_Usuario_OuvinteNavigation { get; set; } = null!; 
 }
