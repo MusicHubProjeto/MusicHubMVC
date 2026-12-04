@@ -1,0 +1,677 @@
+/* ==========================================================================
+   RESET E VARIÁVEIS GLOBAIS (MUSICHUB ADMIN)
+   ========================================================================== */
+:root {
+  --bg-principal: #0d0d0f;
+  --bg-secundario: #151519;
+  --bg-cartao: #1a1a20;
+  --bg-input: #121216;
+  --bg-hover: #23232b;
+
+  --borda-sutil: #292932;
+  --borda-foco: #8b5cf6;
+
+  --texto-primario: #f4f4f6;
+  --texto-secundario: #a1a1aa;
+  --texto-terciario: #71717a;
+
+  --cor-destaque: #8b5cf6;
+  --cor-destaque-hover: #7c3aed;
+  --cor-perigo: #ef4444;
+  --cor-perigo-hover: #dc2626;
+  --cor-perigo-fundo: rgba(239, 68, 68, 0.08);
+
+  --largura-aside: 260px;
+  --largura-aside-fechado: 76px;
+  --altura-topo: 68px;
+  --raio-cartao: 12px;
+  --raio-input: 8px;
+  --transicao: 0.25s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-principal);
+  color: var(--texto-primario);
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   BARRA LATERAL ADMINISTRATIVA (ASIDE)
+   ========================================================================== */
+.barra-lateral-admin {
+  width: var(--largura-aside);
+  background-color: var(--bg-secundario);
+  border-right: 1px solid var(--borda-sutil);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+  transition: width var(--transicao);
+  padding: 20px 14px;
+}
+
+.botao-toggle-aside {
+  position: absolute;
+  top: 24px;
+  right: -13px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--bg-cartao);
+  border: 1px solid var(--borda-sutil);
+  color: var(--texto-secundario);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--transicao), background-color var(--transicao), color var(--transicao);
+}
+
+.botao-toggle-aside:hover {
+  background-color: var(--cor-destaque);
+  color: #fff;
+  border-color: var(--cor-destaque);
+}
+
+.topo-aside {
+  padding: 4px 8px 24px;
+  border-bottom: 1px solid var(--borda-sutil);
+  margin-bottom: 20px;
+}
+
+.marca-admin {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--texto-primario);
+}
+
+.icone-marca {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.subtitulo-workspace {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--cor-destaque);
+}
+
+.grupo-menu-admin {
+  flex: 1;
+}
+
+.etiqueta-grupo {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--texto-terciario);
+  padding: 0 12px;
+  margin-bottom: 10px;
+}
+
+.menu-admin {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.item-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: var(--raio-input);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--texto-secundario);
+  transition: background-color var(--transicao), color var(--transicao);
+  white-space: nowrap;
+}
+
+.item-menu svg {
+  flex-shrink: 0;
+}
+
+.item-menu:hover {
+  background-color: var(--bg-hover);
+  color: var(--texto-primario);
+}
+
+.item-menu.ativo {
+  background-color: rgba(139, 92, 246, 0.15);
+  color: var(--cor-destaque);
+  font-weight: 600;
+}
+
+.rodape-aside {
+  border-top: 1px solid var(--borda-sutil);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.item-rodape-aside {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--raio-input);
+  font-size: 0.88rem;
+  color: var(--texto-secundario);
+  transition: background-color var(--transicao), color var(--transicao);
+  white-space: nowrap;
+}
+
+.item-rodape-aside svg {
+  flex-shrink: 0;
+}
+
+.item-rodape-aside:hover {
+  background-color: var(--bg-hover);
+  color: var(--texto-primario);
+}
+
+/* Estado recolhido da barra lateral (controlado pelo JS) */
+body.aside-fechado .barra-lateral-admin {
+  width: var(--largura-aside-fechado);
+}
+
+body.aside-fechado .botao-toggle-aside {
+  transform: rotate(180deg);
+}
+
+body.aside-fechado .marca-admin span,
+body.aside-fechado .subtitulo-workspace,
+body.aside-fechado .etiqueta-grupo,
+body.aside-fechado .item-menu span,
+body.aside-fechado .item-rodape-aside span {
+  display: none;
+}
+
+body.aside-fechado .item-menu,
+body.aside-fechado .item-rodape-aside,
+body.aside-fechado .marca-admin {
+  justify-content: center;
+}
+
+/* ==========================================================================
+   ÁREA PRINCIPAL E BARRA SUPERIOR
+   ========================================================================== */
+.area-principal {
+  flex: 1;
+  margin-left: var(--largura-aside);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: margin-left var(--transicao);
+}
+
+body.aside-fechado .area-principal {
+  margin-left: var(--largura-aside-fechado);
+}
+
+.barra-topo-admin {
+  height: var(--altura-topo);
+  background-color: var(--bg-secundario);
+  border-bottom: 1px solid var(--borda-sutil);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.titulo-painel {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--texto-secundario);
+}
+
+.direita-topo-admin {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.botao-notificacao {
+  background: transparent;
+  border: 1px solid var(--borda-sutil);
+  color: var(--texto-secundario);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--transicao), color var(--transicao);
+}
+
+.botao-notificacao:hover {
+  background-color: var(--bg-hover);
+  color: var(--texto-primario);
+}
+
+.perfil-admin {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar-admin {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--borda-sutil);
+}
+
+.info-perfil-admin {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-perfil-admin strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--texto-primario);
+}
+
+.info-perfil-admin span {
+  font-size: 0.75rem;
+  color: var(--texto-terciario);
+}
+
+/* ==========================================================================
+   CONTEÚDO DA PÁGINA EDITAR USUÁRIO
+   ========================================================================== */
+.conteudo-admin {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+.caminho-navegacao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--texto-terciario);
+  margin-bottom: 16px;
+}
+
+.caminho-navegacao a:hover {
+  color: var(--texto-primario);
+}
+
+.caminho-navegacao .atual {
+  color: var(--texto-secundario);
+  font-weight: 500;
+}
+
+.link-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--texto-secundario);
+  margin-bottom: 20px;
+  transition: color var(--transicao);
+}
+
+.link-voltar:hover {
+  color: var(--cor-destaque);
+}
+
+.cabecalho-pagina {
+  margin-bottom: 28px;
+}
+
+.cabecalho-pagina h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.cabecalho-pagina p {
+  font-size: 0.95rem;
+  color: var(--texto-secundario);
+}
+
+/* ==========================================================================
+   GRADE PRINCIPAL (2 COLUNAS)
+   ========================================================================== */
+.grade-edicao-usuario {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.cartao-formulario,
+.cartao-resumo,
+.cartao-seguranca {
+  background-color: var(--bg-cartao);
+  border: 1px solid var(--borda-sutil);
+  border-radius: var(--raio-cartao);
+  padding: 24px;
+}
+
+.cabecalho-cartao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--borda-sutil);
+}
+
+.cabecalho-cartao h2,
+.cartao-resumo h2,
+.cartao-seguranca h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.id-usuario {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--texto-secundario);
+  background-color: var(--bg-input);
+  border: 1px solid var(--borda-sutil);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.grupo-campo {
+  margin-bottom: 18px;
+}
+
+.grupo-campo:last-child {
+  margin-bottom: 0;
+}
+
+.grupo-campo label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--texto-secundario);
+  margin-bottom: 8px;
+}
+
+.grupo-campo label span {
+  color: var(--cor-perigo);
+}
+
+.grupo-campo input,
+.campo-select select {
+  width: 100%;
+  background-color: var(--bg-input);
+  border: 1px solid var(--borda-sutil);
+  border-radius: var(--raio-input);
+  padding: 11px 14px;
+  font-size: 0.92rem;
+  color: var(--texto-primario);
+  outline: none;
+  transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.grupo-campo input:focus,
+.campo-select select:focus {
+  border-color: var(--borda-foco);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+.campo-select {
+  position: relative;
+}
+
+.campo-select select {
+  appearance: none;
+  padding-right: 38px;
+  cursor: pointer;
+}
+
+.campo-select svg {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--texto-secundario);
+  pointer-events: none;
+}
+
+#bloco-inativacao {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--borda-sutil);
+}
+
+/* Barra de ações abaixo do formulário */
+.barra-acoes-formulario {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.botao-cancelar {
+  padding: 10px 18px;
+  border-radius: var(--raio-input);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--texto-secundario);
+  background-color: var(--bg-cartao);
+  border: 1px solid var(--borda-sutil);
+  transition: background-color var(--transicao), color var(--transicao);
+}
+
+.botao-cancelar:hover {
+  background-color: var(--bg-hover);
+  color: var(--texto-primario);
+}
+
+.botao-salvar {
+  padding: 10px 22px;
+  border-radius: var(--raio-input);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--cor-destaque);
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transicao);
+}
+
+.botao-salvar:hover {
+  background-color: var(--cor-destaque-hover);
+}
+
+.botao-salvar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.aviso-alteracoes {
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--texto-terciario);
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   COLUNA DIREITA (RESUMO E SEGURANÇA)
+   ========================================================================== */
+.coluna-direita {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cartao-resumo h2 {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--borda-sutil);
+}
+
+.lista-resumo {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lista-resumo li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+}
+
+.lista-resumo li span {
+  color: var(--texto-secundario);
+}
+
+.lista-resumo li strong {
+  color: var(--texto-primario);
+  font-weight: 600;
+}
+
+.cartao-seguranca h2 {
+  margin-bottom: 8px;
+}
+
+.cartao-seguranca p {
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.botao-redefinicao {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: var(--raio-input);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--texto-primario);
+  background-color: var(--bg-input);
+  border: 1px solid var(--borda-sutil);
+  cursor: pointer;
+  transition: background-color var(--transicao), border-color var(--transicao);
+}
+
+.botao-redefinicao:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--texto-secundario);
+}
+
+/* ==========================================================================
+   ZONA DE PERIGO: EXCLUIR CONTA
+   ========================================================================== */
+.cartao-excluir-conta {
+  margin-top: 32px;
+  background-color: var(--cor-perigo-fundo);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--raio-cartao);
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.info-excluir h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cor-perigo);
+  margin-bottom: 4px;
+}
+
+.info-excluir p {
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+}
+
+.botao-excluir-usuario {
+  padding: 10px 18px;
+  border-radius: var(--raio-input);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--cor-perigo);
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--transicao);
+}
+
+.botao-excluir-usuario:hover {
+  background-color: var(--cor-perigo-hover);
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE
+   ========================================================================== */
+@media (max-width: 920px) {
+  .grade-edicao-usuario {
+    grid-template-columns: 1fr;
+  }
+
+  .cartao-excluir-conta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .conteudo-admin {
+    padding: 20px 16px;
+  }
+
+  .barra-topo-admin {
+    padding: 0 16px;
+  }
+}

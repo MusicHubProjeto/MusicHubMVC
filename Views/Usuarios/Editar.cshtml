@@ -1,0 +1,259 @@
+@model MusicHubMVC.Models.Usuario
+@{
+    Layout = null;
+    bool estaInativo = Model.InativarUsuario ?? false;
+}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MusicHub Admin — Editar usuário</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="~/css/editar-usuario.css">
+</head>
+<body id="topo">
+
+  
+  <aside class="barra-lateral-admin" id="barra-lateral-admin">
+    <button type="button" class="botao-toggle-aside" id="toggle-aside" aria-label="Abrir ou fechar menu lateral" title="Recolher/Expandir menu">
+      &#10094;
+    </button>
+
+    <div class="topo-aside">
+      <a asp-controller="Usuarios" asp-action="Index" class="marca-admin">
+        <img src="~/Imgs/Logo MusicHub 4 (2).svg" alt="Logo MusicHub" class="icone-marca">
+        <span>MusicHub</span>
+      </a>
+      <span class="subtitulo-workspace">ADMIN WORKSPACE</span>
+    </div>
+
+    <div class="grupo-menu-admin">
+      <span class="etiqueta-grupo">GERENCIAR</span>
+
+      <nav class="menu-admin">
+        <a asp-controller="Usuarios" asp-action="Index" class="item-menu ativo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Usuários</span>
+        </a>
+
+        <a asp-controller="Musicas" asp-action="Index" class="item-menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+          <span>Músicas</span>
+        </a>
+
+        <a asp-controller="Artistas" asp-action="Index" class="item-menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+          </svg>
+          <span>Artistas</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="rodape-aside">
+      <a href="/" class="item-rodape-aside">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M19 12H5"/>
+          <path d="M12 19l-7-7 7-7"/>
+        </svg>
+        <span>Voltar ao MusicHub</span>
+      </a>
+
+      <a asp-controller="Auth" asp-action="Logout" class="item-rodape-aside">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        <span>Sair da conta</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Área Principal -->
+  <div class="area-principal">
+    <!-- Barra Superior -->
+    <header class="barra-topo-admin">
+      <span class="titulo-painel">Painel administrativo</span>
+
+      <div class="direita-topo-admin">
+        <button type="button" class="botao-notificacao" aria-label="Notificações">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </button>
+
+        <a href="#" class="perfil-admin">
+          <img src="~/Imgs/perfil.jpg" alt="Rafael Costa" class="avatar-admin">
+          <div class="info-perfil-admin">
+            <strong>Rafael Costa</strong>
+            <span>Administrador</span>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <main class="conteudo-admin">
+      
+      <nav class="caminho-navegacao" aria-label="Localização">
+        <a asp-controller="Usuarios" asp-action="Index">Admin</a>
+        <span>/</span>
+        <a asp-controller="Usuarios" asp-action="Index">Usuários</a>
+        <span>/</span>
+        <span class="atual">Editar usuário</span>
+      </nav>
+
+      
+      <a asp-controller="Usuarios" asp-action="Index" class="link-voltar">
+        <span>&larr;</span>
+        <span>Voltar para usuários</span>
+      </a>
+
+      <!-- Cabeçalho da Página -->
+      <header class="cabecalho-pagina">
+        <h1>Editar usuário</h1>
+        <p>Atualize os dados e as permissões da conta.</p>
+      </header>
+
+      <!-- Mensagens de Retorno do Controller -->
+      @if (ViewBag.Erro != null)
+      {
+        <p style="color: #ff4d4d; margin-bottom: 16px; font-weight: 500;">@ViewBag.Erro</p>
+      }
+      @if (TempData["Sucesso"] != null)
+      {
+        <p style="color: #2ecc71; margin-bottom: 16px; font-weight: 500;">@TempData["Sucesso"]</p>
+      }
+
+      <!-- Grade Principal -->
+      <div class="grade-edicao-usuario">
+        <!-- Coluna Esquerda -->
+        <div class="coluna-esquerda">
+          <form asp-controller="Usuarios" asp-action="Editar" asp-route-id="@Model.IdUsuario" method="post" class="formulario-edicao" id="form-editar-usuario">
+            @Html.AntiForgeryToken()
+
+            <div class="cartao-formulario">
+              <div class="cabecalho-cartao">
+                <h2>Informações pessoais</h2>
+                <span class="id-usuario">ID do usuário: USR-@Model.IdUsuario.ToString("D3")</span>
+              </div>
+
+              <div class="grupo-campo">
+                <label for="nome-completo">Nome completo <span>*</span></label>
+                <input type="text" id="nome-completo" name="nome" value="@Model.Nome" required>
+              </div>
+
+              <div class="grupo-campo">
+                <label for="email-usuario">E-mail <span>*</span></label>
+                <input type="email" id="email-usuario" name="email" value="@Model.Email" required>
+              </div>
+
+              <div class="grupo-campo">
+                <label for="status-usuario">Status</label>
+                <div class="campo-select">
+                  <select id="status-usuario" name="status">
+                    <option value="ativo" selected="@(!estaInativo)">Ativo</option>
+                    <option value="inativo" selected="@(estaInativo)">Inativo</option>
+                  </select>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 9l6 6 6-6"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Campos obrigatórios quando Inativar_Usuario = 1 (CK_Usuario_Inativacao) -->
+              <div id="bloco-inativacao" style="display: @(estaInativo ? "block" : "none");">
+                <div class="grupo-campo">
+                  <label for="motivo-inativacao">Motivo da inativação <span>*</span></label>
+                  <input type="text" id="motivo-inativacao" name="motivoInativacao" value="@Model.MotivoInativacao" placeholder="Ex: Violação dos termos de uso">
+                </div>
+
+                <div class="grupo-campo">
+                  <label for="prazo-inativacao">Prazo da inativação <span>*</span></label>
+                  <input type="text" id="prazo-inativacao" name="prazoInativacao" value="@Model.PrazoInativacao" placeholder="Ex: 30 dias ou Indeterminado">
+                </div>
+              </div>
+            </div>
+
+            <div class="barra-acoes-formulario">
+              <a asp-controller="Usuarios" asp-action="Index" class="botao-cancelar">Cancelar</a>
+              <button type="submit" class="botao-salvar">Salvar alterações</button>
+            </div>
+
+            <p class="aviso-alteracoes">As alterações serão aplicadas à conta imediatamente.</p>
+          </form>
+        </div>
+
+        <!-- Coluna Direita -->
+        <aside class="coluna-direita">
+          <!-- Cartão Resumo da Conta -->
+          <section class="cartao-resumo">
+            <h2>Resumo da conta</h2>
+
+            <ul class="lista-resumo">
+              <li>
+                <span>Membro desde</span>
+                <strong>@(Model.DataCadastro?.ToString("dd MMM. yyyy") ?? "-")</strong>
+              </li>
+              <li>
+                <span>Status atual</span>
+                <strong>@(estaInativo ? "Inativo" : "Ativo")</strong>
+              </li>
+              <li>
+                <span>Tipo de perfil</span>
+                <strong>@ViewBag.TipoPerfil</strong>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Cartão Segurança -->
+          <section class="cartao-seguranca">
+            <h2>Segurança</h2>
+            <p>Envie um link seguro para que o usuário redefina a própria senha.</p>
+
+            <form asp-controller="Usuarios" asp-action="RedefinirSenha" asp-route-id="@Model.IdUsuario" method="post" id="form-redefinir-senha">
+              @Html.AntiForgeryToken()
+              <button type="button" class="botao-redefinicao" id="btn-redefinir-senha">
+                Enviar redefinição
+              </button>
+            </form>
+          </section>
+        </aside>
+      </div>
+
+      <!-- Zona de Perigo: Excluir Conta -->
+      <section class="cartao-excluir-conta">
+        <div class="info-excluir">
+          <h2>Excluir conta</h2>
+          <p>A exclusão é permanente. Todos os dados desta conta serão removidos.</p>
+        </div>
+
+        <form asp-controller="Usuarios" asp-action="Excluir" asp-route-id="@Model.IdUsuario" method="post" id="form-excluir-usuario">
+          @Html.AntiForgeryToken()
+          <button type="submit" class="botao-excluir-usuario" id="btn-excluir-usuario">
+            Excluir usuário
+          </button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="~/js/editar-usuario.js"></script>
+</body>
+</html>

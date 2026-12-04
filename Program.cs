@@ -1,63 +1,33 @@
-using MusicHubMVC.Data;
-using MusicHubMVC.Models;
-using DotNetEnv;
-using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-
+using MusicHubMVC.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+
 builder.Services.AddControllersWithViews();
 
-Env.Load();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
-options.UseSqlServer(
-    builder.Configuration.GetConnectionString("ConexaoPadrao")
-  )
-);
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-//*Configura a autenticação utilizando cookies
-builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(options =>
-    {
-        // Configurações do cookie de autenticação
-        options.LoginPath = "/Login/Index"; // Página de login caso n esteja autenticado
-        options.AccessDeniedPath = "/Login/AccessDenied"; // Página de acesso negado caso nao tenha permissão
-
-        options.ExpireTimeSpan = TimeSpan.FromHours(2); // Tempo de expiração do cookie
-
-        options.SlidingExpiration = true; // Atualiza o tempo de expiração a cada requisição
-    });
-
-builder.Services.AddAuthorization();
-
-builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    //The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
-app.UseRouting();
+app.UseStaticFiles();
 
-app.UseAuthentication();
+app.UseRouting();
 
 app.UseAuthorization();
 
-app.MapStaticAssets();
-
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
-
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();
